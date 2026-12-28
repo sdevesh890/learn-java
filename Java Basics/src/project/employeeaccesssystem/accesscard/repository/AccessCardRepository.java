@@ -1,7 +1,10 @@
 package project.employeeaccesssystem.accesscard.repository;
 
 import project.employeeaccesssystem.accesscard.modal.AccessCard;
+import project.employeeaccesssystem.accesscard.modal.ContractEmployeeCard;
+import project.employeeaccesssystem.accesscard.modal.RegularEmployeeCard;
 import project.employeeaccesssystem.accesscard.util.AccessCardUtil;
+
 
 public class AccessCardRepository {
 
@@ -47,6 +50,18 @@ public class AccessCardRepository {
         accessCard.setEmployeeId(employeeId);
         accessCard.setEmployeeName(employeeName);
         return accessCard;
+    }
+
+    public RegularEmployeeCard createRegularEmployeeCard(String employeeId,String employeeName,String department, String accessLevel,String permanentDeskNumber)
+    {
+        String cardNumber = AccessCardUtil.generateCardNumber();
+        return new RegularEmployeeCard(cardNumber,employeeId,employeeName,department,accessLevel,permanentDeskNumber);
+    }
+
+    public ContractEmployeeCard createContractEmployeeCard(String employeeId, String employeeName, String department, String accessLevel, int contractDuration)
+    {
+        String cardNumber = AccessCardUtil.generateCardNumber();
+        return new ContractEmployeeCard(cardNumber,employeeId,employeeName,department,accessLevel,contractDuration);
     }
 
 }

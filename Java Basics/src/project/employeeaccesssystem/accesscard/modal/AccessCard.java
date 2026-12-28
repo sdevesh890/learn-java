@@ -52,11 +52,13 @@ public class AccessCard {
         this.age = age;
     }
 
-    public void setCardNumber(String cardNumber){
+    public void setCardNumber(String cardNumber) {
         this.cardNumber = cardNumber;
     }
 
-    public String getCardNumber(){  return cardNumber; }
+    public String getCardNumber() {
+        return cardNumber;
+    }
 
     public byte getBaseAccessHours() {
         return baseAccessHours;
@@ -90,27 +92,23 @@ public class AccessCard {
         this.totalAccessHours = totalAccessHours;
     }
 
-    public void accessCardDetails(){
-
-        System.out.println("Card Number: " + cardNumber);
-        System.out.println("Employee ID: "+getEmployeeId());
-        System.out.println("Employee Name: "+getEmployeeName());
-        System.out.println("Department: "+getDepartment());
-        System.out.println("Access Level: "+getAccessLevel());
-        System.out.println("Age: "+getAge());
-        System.out.println("Base Access Hours: "+getBaseAccessHours());
-        System.out.println("Extra Access Minutes: "+getExtraAccessMinutes());
-        System.out.println("Security Training Completed: "+isSecurityTrainingCompleted());
-        System.out.println("Total Access Duration in Minutes: "+calculateTotalAccessMinutes() + " minutes");
-        System.out.println("Total Access Duration in Hours: "+calculateTotalAccessHours());
-        System.out.println("Extended Access Eligibility: "+checkExtendedAccessEligibility());
-
-        System.out.println("---------------------------------------------------------------------");
-
+    public String accessCardDetails() {
+        return "Card Number: " + cardNumber + System.lineSeparator()
+                + "Employee ID: " + getEmployeeId() + System.lineSeparator()
+                + "Employee Name: " + getEmployeeName() + System.lineSeparator()
+                + "Department: " + getDepartment() + System.lineSeparator()
+                + "Access Level: " + getAccessLevel() + System.lineSeparator()
+                + "Age: " + getAge() + System.lineSeparator()
+                + "Base Access Hours: " + getBaseAccessHours() + System.lineSeparator()
+                + "Extra Access Minutes: " + getExtraAccessMinutes() + System.lineSeparator()
+                + "Security Training Completed: " + isSecurityTrainingCompleted() + System.lineSeparator()
+                + "Total Access Duration in Minutes: " + calculateTotalAccessMinutes() + " minutes" + System.lineSeparator()
+                + "Total Access Duration in Hours: " + calculateTotalAccessHours() + System.lineSeparator()
+                + "Extended Access Eligibility: " + checkExtendedAccessEligibility() + System.lineSeparator();
     }
 
     //No-args Constructor
-    public AccessCard(){
+    public AccessCard() {
         setEmployeeId("Not Assigned");
         setEmployeeName("Unknown");
         setDepartment("General");
@@ -123,36 +121,49 @@ public class AccessCard {
     }
 
     //Args constructor
-    public AccessCard(String cardNumber,String employeeId,String employeeName, String Department, String accessLevel, int age , byte baseAccessHours, short extraAccessMinutes, boolean securityTrainingCompleted){
+    public AccessCard(String cardNumber, String employeeId, String employeeName, String Department, String accessLevel, int age, byte baseAccessHours, short extraAccessMinutes, boolean securityTrainingCompleted) {
 
-         this.cardNumber = cardNumber;
-         this.employeeId = employeeId;
-         this.employeeName = employeeName;
-         this.department = Department;
-         this.age = age;
-         this.accessLevel = accessLevel;
-         this.baseAccessHours =  baseAccessHours;
-         this.extraAccessMinutes = extraAccessMinutes;
-         this.securityTrainingCompleted = securityTrainingCompleted;
+        this.cardNumber = cardNumber;
+        this.employeeId = employeeId;
+        this.employeeName = employeeName;
+        this.department = Department;
+        this.age = age;
+        this.accessLevel = accessLevel;
+        this.baseAccessHours = baseAccessHours;
+        this.extraAccessMinutes = extraAccessMinutes;
+        this.securityTrainingCompleted = securityTrainingCompleted;
 
     }
-    public int calculateTotalAccessMinutes(){
-        return ( getBaseAccessHours() * 60 ) +  getExtraAccessMinutes();
+
+    public AccessCard(String cardNumber, String employeeId, String employeeName, String department, String accessLevel){
+        this.cardNumber = cardNumber;
+        this.employeeId = employeeId;
+        this.employeeName = employeeName;
+        this.department = department;
+        this.accessLevel = accessLevel;
     }
 
-    public float calculateTotalAccessHours(){
+    public int calculateTotalAccessMinutes() {
+        return (getBaseAccessHours() * 60) + getExtraAccessMinutes();
+    }
+
+    public float calculateTotalAccessHours() {
         int totalAccessMinutes = calculateTotalAccessMinutes();
         float totalAccessHour = totalAccessMinutes / 60.0f;
         setTotalAccessHours(totalAccessHour);
         return totalAccessHour;
     }
 
-    public String checkExtendedAccessEligibility(){
-         if(isSecurityTrainingCompleted() && getAge()>=18 && getTotalAccessHours()>=8)
-         {
-             return "Eligible for Extended Access";
-         }
-         return "Not Eligible for Extended Access";
+    public String checkExtendedAccessEligibility() {
+        if (isSecurityTrainingCompleted() && getAge() >= 18 && getTotalAccessHours() >= 8) {
+            return "Eligible for Extended Access";
+        }
+        return "Not Eligible for Extended Access";
     }
+
+    public final String getCardCategory(){
+        return "Employee Access Card";
+    }
+
 
 }

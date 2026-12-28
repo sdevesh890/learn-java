@@ -1,6 +1,8 @@
 package project.employeeaccesssystem.accesscard.service;
 
 import project.employeeaccesssystem.accesscard.modal.AccessCard;
+import project.employeeaccesssystem.accesscard.modal.ContractEmployeeCard;
+import project.employeeaccesssystem.accesscard.modal.RegularEmployeeCard;
 import project.employeeaccesssystem.accesscard.repository.AccessCardRepository;
 
 public class AccessCardService {
@@ -9,14 +11,32 @@ public class AccessCardService {
 
     public void fetchCardDetails(String employeeId,String employeeName,String department,String accessLevel, int age, byte baseAccessHours, short extraAccessMinutes, boolean securityTrainingCompleted){
         AccessCard accessCard = accessCardRepository.createAccessCard(employeeId,employeeName,department,accessLevel,age, baseAccessHours, extraAccessMinutes,  securityTrainingCompleted);
-        accessCard.accessCardDetails();
+        System.out.println(accessCard.accessCardDetails());
 
+    }
+
+//    public String fetchRegularCardDetails(String employeeId,String employeeName,String department,String accessLevel,String permanentDeskNumber){
+//
+//        RegularEmployeeCard employeeCard = accessCardRepository.createRegularEmployeeCard(employeeId,employeeName,department,accessLevel,permanentDeskNumber);
+//
+//        return employeeCard.accessCardDetails();
+//    }
+//
+//    public String fetchContractCardDetails(String employeeId,String employeeName,String department,String accessLevel, int contractDuration){
+//
+//        ContractEmployeeCard employeeCard = accessCardRepository.createContractEmployeeCard(employeeId,employeeName,department,accessLevel,contractDuration);
+//
+//        return employeeCard.accessCardDetails();
+//    }
+
+    public String fetchCardDetails(AccessCard card){
+        return card.getCardCategory() + System.lineSeparator() + card.accessCardDetails();
     }
 
     public void fetchAllCardDetails(){
         AccessCard[] cardList = accessCardRepository.createAccessCardList();
         for(AccessCard accessCard : cardList) {
-           accessCard.accessCardDetails();
+           System.out.println(accessCard.accessCardDetails());
         }
     }
 
@@ -45,7 +65,7 @@ public class AccessCardService {
         System.out.println("Employee with Highest Access Time");
 
         if (employeeDetails != null) {
-            employeeDetails.accessCardDetails();
+            System.out.println(employeeDetails.accessCardDetails());
         }
     }
 
@@ -53,13 +73,13 @@ public class AccessCardService {
 
         AccessCard cardDetails = accessCardRepository.createAccessCard(employeeId,employeeName,department,accessLevel,age,baseAccessHours,extraAccessMinutes,securityTrainingCompleted);
 
-        cardDetails.accessCardDetails();
+        System.out.println(cardDetails.accessCardDetails());
     }
 
     public void fetchTemporaryCardDetails(String employeeId, String employeeName)
     {
        AccessCard cardDetails = accessCardRepository.createTemporaryAccessCard(employeeId,employeeName);
-       cardDetails.accessCardDetails();
+       System.out.println(cardDetails.accessCardDetails());
     }
 
 
